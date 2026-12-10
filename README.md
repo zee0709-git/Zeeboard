@@ -8,9 +8,6 @@ Gõ theo Telex chuẩn (`of` → `ò`, `off` → `of`) hoặc VNI. So với Tele
 
 | Gõ | Ra | Khác gì |
 |---|---|---|
-| `ddosooo`, `chuwaaaa`, `phuwowngggg` | `đóoo`, `chưaaaa`, `phươngggg` | Giữ phím chữ cuối để kéo dài, từ không bị hỏng |
-| `ddc`, `ddk`, `ddt` | `đc`, `đk`, `đt` | Viết tắt có `đ` |
-| `zuwx`, `zij`, `giwax` | `zữ`, `zị`, `giữa` | `z` và `gi` làm phụ âm đầu như `d`, `r`, `đ` |
 | `nhw`, `ww`, `tww` | `như`, `w`, `tw` | `w` đứng riêng là `ư`; gõ đúp `w` ra chữ `w` |
 | `user`, `code`, `work` | `user`, `code`, `work` | Từ tiếng Anh mà các phím không ghép được thành âm tiết tiếng Việt thì giữ nguyên |
 
