@@ -2,18 +2,7 @@
 
 Bàn phím tiếng Việt cho Android (Telex / VNI), viết bằng Kotlin, không cần mạng.
 
-## Gõ tiếng Việt
-
-Gõ theo Telex chuẩn (`of` → `ò`, `off` → `of`) hoặc VNI. So với Telex chuẩn, chỉ khác ở mấy điểm sau:
-
-| Gõ | Ra | Khác gì |
-|---|---|---|
-| `nhw`, `ww`, `tww` | `như`, `w`, `tw` | `w` đứng riêng là `ư`; gõ đúp `w` ra chữ `w` |
-| `user`, `code`, `work` | `user`, `code`, `work` | Từ tiếng Anh mà các phím không ghép được thành âm tiết tiếng Việt thì giữ nguyên |
-
-Từ tiếng Anh trùng âm tiết tiếng Việt vẫn theo Telex: `test` → `tét`. Muốn ra `test` thì gõ `tesst`.
-
-## Tính năng khác
+## Tính năng nổi bật
 
 - **Gõ tắt** tự đặt (vd. `ko` → `không`).
 - **Tiếng Anh và tiếng Trung** (pinyin, chọn chữ Hán trên thanh gợi ý).
