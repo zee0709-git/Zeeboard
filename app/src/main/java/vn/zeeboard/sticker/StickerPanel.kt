@@ -27,7 +27,7 @@ import java.util.concurrent.Executors
 private fun Context.dp(v: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, resources.displayMetrics)
 private fun roundBg(color: Int, radius: Float) = GradientDrawable().apply { setColor(color); cornerRadius = radius }
 
-/** Khung sticker: ảnh / GIF anh tự thêm. Chạm để gửi, giữ lâu để chọn rồi xoá. */
+/** Khung sticker: ảnh / GIF bạn tự thêm. Chạm để gửi, giữ lâu để chọn rồi xoá. */
 @SuppressLint("ViewConstructor")
 class StickerPanel(
     context: Context,
@@ -64,7 +64,7 @@ class StickerPanel(
             setPadding(context.dp(12f).toInt(), context.dp(6f).toInt(), context.dp(8f).toInt(), context.dp(4f).toInt())
         }
         head.addView(TextView(context).apply {
-            text = "Sticker của anh"
+            text = "Sticker của bạn"
             textSize = 14f
             setTextColor(colors.sub)
         }, LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))

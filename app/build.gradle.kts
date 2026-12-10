@@ -20,8 +20,8 @@ android {
         minSdk = 26
         // 34: để Android 15 không ép app vẽ tràn viền
         targetSdk = 34
-        versionCode = 45
-        versionName = "1.4.21"
+        versionCode = 46
+        versionName = "1.4.22"
     }
 
     signingConfigs {

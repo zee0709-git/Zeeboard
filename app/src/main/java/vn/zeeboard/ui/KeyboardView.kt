@@ -841,7 +841,7 @@ class KeyboardView(context: Context) : View(context) {
     private fun drawBackground(canvas: Canvas) {
         val b = th.image
         if (b == null || width <= 0 || height <= 0) { canvas.drawColor(cBg); return }
-        // đúng phần ảnh anh đã chọn trong màn hình Chỉnh khung ảnh
+        // đúng phần ảnh bạn đã chọn trong màn hình Chỉnh khung ảnh
         KbThemes.region(b.width, b.height, width.toFloat() / height, th.crop).round(bgSrc)
         bgDst.set(0f, 0f, width.toFloat(), height.toFloat())
         canvas.drawBitmap(b, bgSrc, bgDst, bgPaint)

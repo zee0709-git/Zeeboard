@@ -8,7 +8,7 @@ import android.widget.Toast
 
 /**
  * Thêm sticker / GIF: mở trình chọn ảnh của Android (không cần quyền đọc bộ nhớ),
- * hoặc nhận ảnh khi anh bấm "Chia sẻ" ảnh sang Zeeboard từ app khác.
+ * hoặc nhận ảnh khi bạn bấm "Chia sẻ" ảnh sang Zeeboard từ app khác.
  */
 class StickerImportActivity : Activity() {
     private val pick = 7

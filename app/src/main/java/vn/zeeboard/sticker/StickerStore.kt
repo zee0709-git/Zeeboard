@@ -6,7 +6,7 @@ import java.io.File
 import java.io.InputStream
 
 /**
- * Kho sticker / GIF của người dùng: ảnh anh tự thêm từ máy (thư viện ảnh, ảnh đã tải, chia sẻ từ app khác).
+ * Kho sticker / GIF của người dùng: ảnh bạn tự thêm từ máy (thư viện ảnh, ảnh đã tải, chia sẻ từ app khác).
  * Lưu trong bộ nhớ riêng của app, không cần mạng.
  */
 object StickerStore {

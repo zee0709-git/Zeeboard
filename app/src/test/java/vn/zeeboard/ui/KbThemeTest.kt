@@ -38,7 +38,7 @@ class KbThemeTest {
     @Test fun everyThemeIsReadable() {
         for (t in KbThemes.all()) check(t, t.id)
         assertEquals(KbThemes.all().size, KbThemes.all().map { it.id }.toSet().size)
-        // mọi cặp màu nền / phím anh có thể chọn
+        // mọi cặp màu nền / phím bạn có thể chọn
         for (bg in KbThemes.PALETTE) for (key in KbThemes.PALETTE) check(KbThemes.custom(bg, key, null, 0), "%06X/%06X".format(bg and 0xFFFFFF, key and 0xFFFFFF))
     }
 }

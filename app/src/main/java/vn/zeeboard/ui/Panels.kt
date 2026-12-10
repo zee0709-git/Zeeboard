@@ -270,7 +270,7 @@ class ClipPanel(
         addView(head, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
 
         empty.apply {
-            text = "Chưa có gì. Văn bản anh sao chép sẽ hiện ở đây trong 1 giờ."
+            text = "Chưa có gì. Văn bản bạn sao chép sẽ hiện ở đây trong 1 giờ."
             textSize = 14f
             setTextColor(colors.sub)
             gravity = Gravity.CENTER

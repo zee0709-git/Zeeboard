@@ -710,7 +710,7 @@ class ZeeboardService : InputMethodService(), KeyboardView.Listener {
         cursor += c.original.length - n; expect(cursor)
         if (noLearning) return true // ô ẩn danh: hoàn tác nhưng không ghi nhớ từ
         if (c.restore) {
-            // anh muốn chữ Việt: nhớ lại, lần sau không trả về phím gốc nữa
+            // bạn muốn chữ Việt: nhớ lại, lần sau không trả về phím gốc nữa
             prefs.addWord("viWords", c.originalRaw.lowercase(), removeFrom = "enWords")
             viMem = prefs.words("viWords"); enMem = prefs.words("enWords")
             return true
@@ -1095,7 +1095,7 @@ class ZeeboardService : InputMethodService(), KeyboardView.Listener {
     // ---------------- emoji ----------------
     private fun colors() = PanelColors(kv?.options?.theme ?: theme())
 
-    /** theme bàn phím đang chọn: "system" theo sáng / tối của máy, "custom" là màu / ảnh anh tự chọn */
+    /** theme bàn phím đang chọn: "system" theo sáng / tối của máy, "custom" là màu / ảnh bạn tự chọn */
     private fun theme(): vn.zeeboard.ui.KbTheme {
         val sysDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         return when (val id = prefs.kbTheme) {
@@ -1311,7 +1311,7 @@ class ZeeboardService : InputMethodService(), KeyboardView.Listener {
 
     /**
      * Gửi ảnh vào ô chat. App nào nhận ảnh từ bàn phím (Messenger, Telegram, WhatsApp, Tin nhắn Google...)
-     * thì ảnh đi thẳng; app không nhận thì chép ảnh vào clipboard để anh giữ lâu ô chat rồi Dán.
+     * thì ảnh đi thẳng; app không nhận thì chép ảnh vào clipboard để bạn giữ lâu ô chat rồi Dán.
      */
     private fun sendSticker(f: java.io.File) {
         val ic = ic() ?: return

@@ -277,7 +277,7 @@ class SettingsActivity : Activity() {
         guide.addView(step(2, "Chọn Zeeboard làm bàn phím đang dùng", current, null) {
             getSystemService(InputMethodManager::class.java)?.showInputMethodPicker()
         })
-        guide.addView(step(3, "Gõ thử và chỉnh theo ý anh", false,
+        guide.addView(step(3, "Gõ thử và chỉnh theo ý bạn", false,
             "Mở một mục bên dưới, gõ ở ô trên cùng: bật / tắt là bàn phím đổi ngay.") { open("typing") })
         col.addView(guide)
 
@@ -413,7 +413,7 @@ class SettingsActivity : Activity() {
 
     private val switches = HashMap<String, Switch>()
 
-    /** công tắc bị khoá (Prefs.forcedOn): hiện bật, mờ đi, không bấm được; hết khoá thì về giá trị anh đã chọn */
+    /** công tắc bị khoá (Prefs.forcedOn): hiện bật, mờ đi, không bấm được; hết khoá thì về giá trị bạn đã chọn */
     private fun refreshSwitch(key: String) {
         val sw = switches[key] ?: return
         val t = Prefs.TOGGLES.firstOrNull { it.key == key } ?: return
@@ -482,7 +482,7 @@ class SettingsActivity : Activity() {
     }
 
     private fun updateLearned() {
-        learnedText?.text = "Đã học ${TouchModel.totalSamples(prefs.sp)} lần chạm của anh (chỉ lưu vị trí chạm, lưu trên máy)."
+        learnedText?.text = "Đã học ${TouchModel.totalSamples(prefs.sp)} lần chạm của bạn (chỉ lưu vị trí chạm, lưu trên máy)."
     }
 
     // ---------------- trang con ----------------
@@ -896,7 +896,7 @@ class SettingsActivity : Activity() {
         block("Tìm kiếm")
         toggle("emojiSearch")
         block("Gửi không bị ô vuông")
-        note("Emoji gửi đi phải hiện được trên máy người nhận. Chọn máy cũ nhất anh hay nhắn tới:")
+        note("Emoji gửi đi phải hiện được trên máy người nhận. Chọn máy cũ nhất bạn hay nhắn tới:")
         val opts = listOf(
             vn.zeeboard.ui.EmojiCompat.LATEST.toString() to "Mới nhất: iPhone iOS 18.4+, Android 16+",
             vn.zeeboard.ui.EmojiCompat.IOS18.toString() to "iPhone iOS 18, Android 15 trở lên",
@@ -929,7 +929,7 @@ class SettingsActivity : Activity() {
     private fun buildClipboard() {
         block()
         toggle("clipboard")
-        note("Lưu những chữ anh đã sao chép để dán lại nhanh (nút bảng nhớ trên thanh công cụ). Không lưu khi đang ở ô mật khẩu, không lưu nội dung app đánh dấu là nhạy cảm. Chỉ lưu trên máy.")
+        note("Lưu những chữ bạn đã sao chép để dán lại nhanh (nút bảng nhớ trên thanh công cụ). Không lưu khi đang ở ô mật khẩu, không lưu nội dung app đánh dấu là nhạy cảm. Chỉ lưu trên máy.")
     }
 
     private fun buildTips() {
@@ -939,7 +939,7 @@ class SettingsActivity : Activity() {
 
     private fun buildAbout() {
         block("Quyền riêng tư")
-        note("Zeeboard không có quyền Internet: những gì anh gõ không rời khỏi máy. Bàn phím chỉ xin quyền rung và quyền xem ảnh / video (để tạo sticker, chỉ đọc). Tự động tắt hẳn trong ô mật khẩu.")
+        note("Zeeboard không có quyền Internet: những gì bạn gõ không rời khỏi máy. Bàn phím chỉ xin quyền rung và quyền xem ảnh / video (để tạo sticker, chỉ đọc). Tự động tắt hẳn trong ô mật khẩu.")
         block("Giới thiệu")
         note("Zeeboard " + (try { packageManager.getPackageInfo(packageName, 0).versionName } catch (_: Exception) { "" }) +
             "\nBàn phím tiếng Việt gõ chính xác cho ngón tay to.")

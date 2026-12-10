@@ -50,7 +50,7 @@ object RecentPhotos {
     /** xem được ít nhất một phần ảnh */
     fun granted(ctx: Context) = permissions().any { has(ctx, it) }
 
-    /** Android 14+: anh chỉ cho xem một số ảnh đã chọn */
+    /** Android 14+: bạn chỉ cho xem một số ảnh đã chọn */
     fun partial(ctx: Context) = Build.VERSION.SDK_INT >= 34 &&
         !has(ctx, Manifest.permission.READ_MEDIA_IMAGES) && has(ctx, Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)
 
@@ -168,7 +168,7 @@ class PhotoPickPanel(
         head.addView(galleryBtn)
         head.addView(context.headButton(colors, "Google Photos") { onGooglePhotos() })
         addView(head, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        // Android 14+: anh mới cho xem một số ảnh -> nút xin xem tất cả
+        // Android 14+: bạn mới cho xem một số ảnh -> nút xin xem tất cả
         if (granted && RecentPhotos.partial(context)) addView(TextView(context).apply {
             text = "Zeeboard mới được xem một số ảnh. Chạm để cho xem tất cả ảnh ›"
             textSize = 13f; setTextColor(0xFF0A84FF.toInt())

@@ -38,7 +38,7 @@ data class KbTheme(
     val image: Bitmap? = null,
     /** làm tối ảnh nền, 0..255 */
     val dim: Int = 0,
-    /** phần ảnh dùng làm nền (anh chỉnh trong màn hình Chỉnh khung ảnh) */
+    /** phần ảnh dùng làm nền (bạn chỉnh trong màn hình Chỉnh khung ảnh) */
     val crop: BgCrop = BgCrop(),
 )
 
@@ -195,7 +195,7 @@ object KbThemes {
         return cached
     }
 
-    /** chép ảnh anh chọn vào app: thu nhỏ (cạnh dài tối đa MAX_SIDE), xoay đúng chiều, lưu JPEG. false nếu không đọc được ảnh */
+    /** chép ảnh bạn chọn vào app: thu nhỏ (cạnh dài tối đa MAX_SIDE), xoay đúng chiều, lưu JPEG. false nếu không đọc được ảnh */
     fun saveImage(ctx: Context, uri: Uri): Boolean {
         val cr = ctx.contentResolver
         return try {

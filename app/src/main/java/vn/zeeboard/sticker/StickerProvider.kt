@@ -11,7 +11,7 @@ import java.io.File
 import java.io.FileNotFoundException
 
 /**
- * Cho app đang chat đọc đúng một sticker khi anh gửi nó (quyền đọc tạm thời do Android cấp).
+ * Cho app đang chat đọc đúng một sticker khi bạn gửi nó (quyền đọc tạm thời do Android cấp).
  * Không mở cho ai khác (exported=false), chỉ đọc, chỉ trong thư mục sticker.
  */
 class StickerProvider : ContentProvider() {

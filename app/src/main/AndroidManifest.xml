@@ -94,7 +94,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Chỉ để app chat đọc sticker anh gửi (quyền tạm thời), không mở cho ai khác -->
+        <!-- Chỉ để app chat đọc sticker bạn gửi (quyền tạm thời), không mở cho ai khác -->
         <provider
             android:name=".sticker.StickerProvider"
             android:authorities="vn.zeeboard.stickers"
