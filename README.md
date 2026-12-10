@@ -2,14 +2,22 @@
 
 Bàn phím tiếng Việt cho Android (Telex / VNI), viết bằng Kotlin, không cần mạng.
 
-## Tính năng
+## Gõ tiếng Việt
 
-- **Gõ tiếng Việt**: Telex chuẩn và VNI, đặt dấu kiểu cũ hoặc kiểu mới.
-  - Kéo dài chữ cuối: `đóoo`, `chưaaaa`.
-  - Viết tắt: `đc`, `đk`.
-  - `z` và `gi` làm phụ âm đầu như `d`, `r`, `đ`.
-  - Từ tiếng Anh không trùng âm tiết tiếng Việt được giữ nguyên (`user`, `hurt`).
-  - Gõ đúp phím dấu ra từ tiếng Anh, gõ ba lần ra chữ đôi.
+Gõ theo Telex chuẩn (`of` → `ò`, `off` → `of`) hoặc VNI. So với Telex chuẩn, chỉ khác ở mấy điểm sau:
+
+| Gõ | Ra | Khác gì |
+|---|---|---|
+| `ddosooo`, `chuwaaaa`, `phuwowngggg` | `đóoo`, `chưaaaa`, `phươngggg` | Giữ phím chữ cuối để kéo dài, từ không bị hỏng |
+| `ddc`, `ddk`, `ddt` | `đc`, `đk`, `đt` | Viết tắt có `đ` |
+| `zuwx`, `zij`, `giwax` | `zữ`, `zị`, `giữa` | `z` và `gi` làm phụ âm đầu như `d`, `r`, `đ` |
+| `nhw`, `ww`, `tww` | `như`, `w`, `tw` | `w` đứng riêng là `ư`; gõ đúp `w` ra chữ `w` |
+| `user`, `code`, `work` | `user`, `code`, `work` | Từ tiếng Anh mà các phím không ghép được thành âm tiết tiếng Việt thì giữ nguyên |
+
+Từ tiếng Anh trùng âm tiết tiếng Việt vẫn theo Telex: `test` → `tét`. Muốn ra `test` thì gõ `tesst`.
+
+## Tính năng khác
+
 - **Gõ tắt** tự đặt (vd. `ko` → `không`).
 - **Tiếng Anh và tiếng Trung** (pinyin, chọn chữ Hán trên thanh gợi ý).
 - **Học cách chạm**: dần nhận đúng chỗ anh hay bấm lệch trên từng phím.
