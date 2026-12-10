@@ -6,7 +6,7 @@ Bàn phím tiếng Việt cho Android (Telex / VNI), viết bằng Kotlin, khôn
 
 - **Gõ tắt** tự đặt (vd. `ko` → `không`).
 - **Tiếng Anh và tiếng Trung** (pinyin, chọn chữ Hán trên thanh gợi ý).
-- **Học cách chạm**: dần nhận đúng chỗ anh hay bấm lệch trên từng phím.
+- **Học cách chạm**: dần nhận đúng chỗ bạn hay bấm lệch trên từng phím.
 - **Tự sửa** lỗi gõ nhầm nhỏ khi bấm cách. Bấm xoá ngay sau đó để lấy lại chữ gốc.
 - **Emoji**: tìm theo tên, chọn màu da, có mục hay dùng.
 - **Sticker**:
