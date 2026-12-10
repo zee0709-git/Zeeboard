@@ -1,0 +1,15 @@
+# bí mật: mật khẩu khoá ký app, đường dẫn SDK riêng của máy
+keystore.properties
+local.properties
+*.jks
+*.keystore
+
+# file sinh ra khi build
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+.idea/
+*.iml
+.DS_Store

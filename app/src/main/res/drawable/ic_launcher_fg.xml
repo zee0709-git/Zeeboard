@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Biểu tượng: ba hàng phím, một phím được "phóng to" vùng chạm -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M30,38h10v9h-10z M44,38h10v9h-10z M58,38h10v9h-10z M72,38h6v9h-6z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M34,51h10v9h-10z M62,51h10v9h-10z" />
+    <path android:fillColor="#FFD54F" android:pathData="M47,49h12v13h-12z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M38,64h32v8h-32z" />
+</vector>
