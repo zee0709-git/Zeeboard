@@ -279,6 +279,25 @@ class NumpadAndFixesTest {
         }
     }
 
+    /** đang cân chỉnh bàn phím: chạm ô chat (có hoặc không dời con trỏ) thì thoát, giữ cỡ đã chỉnh; gõ lại được ngay */
+    @Test fun tapFieldLeavesResize() {
+        val f = Field(InputType.TYPE_CLASS_TEXT, prefill = "abc")
+        f.kv.startResize()
+        assertTrue(f.kv.resizeMode)
+        f.sync() // app báo lại đúng vị trí cũ: chưa thoát
+        assertTrue(f.kv.resizeMode)
+        f.kv.options.heightPct = 110
+        @Suppress("DEPRECATION") f.svc.onViewClicked(false)
+        assertFalse(f.kv.resizeMode)
+        assertEquals(110, Prefs(app).heightPercent)
+        f.kv.startResize()
+        f.et.setSelection(1); f.sync()
+        assertFalse(f.kv.resizeMode)
+        f.letters("d")
+        assertEquals("adbc", f.et.text.toString())
+        f.svc.onFinishInputView(true); f.ctrl.destroy()
+    }
+
     @Test fun randomTypingNeverCrashes() {
         for (method in listOf("telex", "vni")) for (seed in 1..6) {
             sp.edit().putString("method", method).putString("languages", "vi,en").commit()

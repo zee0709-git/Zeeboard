@@ -371,6 +371,8 @@ class ZeeboardService : InputMethodService(), KeyboardView.Listener {
     }
 
     private fun backToLetters() {
+        // đang cân chỉnh bàn phím: lưu cỡ đang chọn rồi thoát
+        kv?.endResize()
         if (panel == null && !searchMode) return
         searchMode = false
         kv?.searchMode = false
