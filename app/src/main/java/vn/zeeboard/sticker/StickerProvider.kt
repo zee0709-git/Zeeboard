@@ -11,18 +11,23 @@ import java.io.File
 import java.io.FileNotFoundException
 
 /**
- * Cho app đang chat đọc đúng một sticker khi bạn gửi nó (quyền đọc tạm thời do Android cấp).
- * Không mở cho ai khác (exported=false), chỉ đọc, chỉ trong thư mục sticker.
+ * Cho app đang chat đọc đúng một sticker / ảnh khi bạn gửi nó (quyền đọc tạm thời do Android cấp).
+ * Không mở cho ai khác (exported=false), chỉ đọc, chỉ trong thư mục sticker và thư mục ảnh chờ gửi.
  */
 class StickerProvider : ContentProvider() {
     override fun onCreate() = true
 
     private fun fileFor(uri: Uri): File {
         val segs = uri.pathSegments
-        if (segs.size != 2 || segs[0] != "s") throw FileNotFoundException()
+        if (segs.size != 2) throw FileNotFoundException()
         val name = segs[1]
         if (name.contains('/') || name.contains("..")) throw FileNotFoundException()
-        val f = File(StickerStore.dir(context!!), name)
+        val dir = when (segs[0]) {
+            "s" -> StickerStore.dir(context!!)
+            "c" -> StickerStore.sendDir(context!!)
+            else -> throw FileNotFoundException()
+        }
+        val f = File(dir, name)
         if (!f.isFile) throw FileNotFoundException()
         return f
     }

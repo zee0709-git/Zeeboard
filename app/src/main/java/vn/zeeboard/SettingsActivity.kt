@@ -929,7 +929,7 @@ class SettingsActivity : Activity() {
     private fun buildClipboard() {
         block()
         toggle("clipboard")
-        note("Lưu những chữ bạn đã sao chép để dán lại nhanh (nút bảng nhớ trên thanh công cụ). Không lưu khi đang ở ô mật khẩu, không lưu nội dung app đánh dấu là nhạy cảm. Chỉ lưu trên máy.")
+        note("Lưu những chữ bạn đã sao chép để dán lại nhanh (nút bảng nhớ trên thanh công cụ). Ảnh vừa sao chép cũng gửi được từ đây, ảnh không được lưu lại. Không lưu khi đang ở ô mật khẩu, không lưu nội dung app đánh dấu là nhạy cảm. Chỉ lưu trên máy.")
     }
 
     private fun buildTips() {

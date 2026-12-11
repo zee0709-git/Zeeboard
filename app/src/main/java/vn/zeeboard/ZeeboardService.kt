@@ -1319,8 +1319,7 @@ class ZeeboardService : InputMethodService(), KeyboardView.Listener {
         val ic = ic() ?: return
         val mime = StickerStore.mimeOf(f) ?: return
         val uri = StickerStore.uriOf(f)
-        val accepts = currentInputEditorInfo?.contentMimeTypes?.any { ClipDescription.compareMimeTypes(mime, it) } == true
-        if (accepts) {
+        if (editorAccepts(mime)) {
             val info = InputContentInfo(uri, ClipDescription(f.name, arrayOf(mime)))
             if (ic.commitContent(info, InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION, null)) {
                 f.setLastModified(System.currentTimeMillis()) // dùng gần đây lên đầu
@@ -1356,6 +1355,55 @@ class ZeeboardService : InputMethodService(), KeyboardView.Listener {
         showPanel(ClipPanel(this, colors(), clips,
             onPaste = { t -> ic()?.let { commit(it, t) } },
             onBack = { showKeyboard() },
+            image = if (password) null else clipImageUri(),
+            onImage = { sendClipImage(it) },
         ))
+    }
+
+    private fun editorAccepts(mime: String) =
+        currentInputEditorInfo?.contentMimeTypes?.any { ClipDescription.compareMimeTypes(mime, it) } == true
+
+    /** Gửi ảnh đã sao chép vào ô chat. Chép ảnh ở luồng khác để bàn phím không khựng. */
+    private fun sendClipImage(uri: android.net.Uri) {
+        val ei = currentInputEditorInfo ?: return
+        val pkg = ei.packageName
+        val field = ei.fieldId
+        val types = ei.contentMimeTypes
+        val direct = !types.isNullOrEmpty()
+        val app = applicationContext
+        Thread {
+            val f = StickerStore.prepareSend(app, uri) { m -> !direct || types!!.any { ClipDescription.compareMimeTypes(m, it) } }
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                val now = currentInputEditorInfo
+                when {
+                    f == null -> Toast.makeText(this, "Không đọc được ảnh này.", Toast.LENGTH_LONG).show()
+                    // trong lúc chép đã chuyển sang ô / app khác: không gửi nhầm chỗ
+                    !isInputViewShown || password || now?.packageName != pkg || now?.fieldId != field -> f.delete()
+                    else -> { deliverImage(f, pkg); if (panel is ClipPanel) showKeyboard() }
+                }
+            }
+        }.start()
+    }
+
+    /**
+     * Ô chat nhận ảnh từ bàn phím thì ảnh vào thẳng; không nhận thì mở khung Chia sẻ của chính app đó;
+     * app không có cả hai thì chỉ còn cách dán tay (ảnh vẫn nằm trong clipboard).
+     */
+    private fun deliverImage(f: java.io.File, pkg: String?) {
+        val mime = StickerStore.mimeOf(f) ?: return
+        val uri = StickerStore.sendUriOf(f)
+        if (editorAccepts(mime)) {
+            val info = InputContentInfo(uri, ClipDescription("Ảnh", arrayOf(mime)))
+            if (ic()?.commitContent(info, InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION, null) == true) return
+        }
+        if (pkg != null && pkg != packageName) try {
+            startActivity(Intent(Intent.ACTION_SEND).setType(mime).setPackage(pkg)
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .apply { clipData = ClipData(ClipDescription("Ảnh", arrayOf(mime)), ClipData.Item(uri)) }
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION))
+            Toast.makeText(this, "Ô này không nhận ảnh trực tiếp. Chọn người nhận để gửi.", Toast.LENGTH_LONG).show()
+            return
+        } catch (e: Exception) { /* app không nhận chia sẻ ảnh */ }
+        Toast.makeText(this, "App này không nhận ảnh từ bàn phím. Thử giữ lâu ô nhập rồi chọn Dán.", Toast.LENGTH_LONG).show()
     }
 }

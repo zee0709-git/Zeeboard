@@ -246,6 +246,9 @@ class ClipPanel(
     private val store: ClipStore,
     private val onPaste: (String) -> Unit,
     private val onBack: () -> Unit,
+    /** ảnh đang nằm trong clipboard: hiện một hàng để chạm là gửi; null = không có */
+    private val image: android.net.Uri? = null,
+    private val onImage: (android.net.Uri) -> Unit = {},
 ) : LinearLayout(context) {
 
     private val list = ListView(context)
@@ -268,6 +271,7 @@ class ClipPanel(
         head.addView(button("Xoá hết") { store.clearUnpinned(); refresh() })
         head.addView(button("Xong") { onBack() })
         addView(head, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        image?.let { addView(imageRow(it)) }
 
         empty.apply {
             text = "Chưa có gì. Văn bản bạn sao chép sẽ hiện ở đây trong 1 giờ."
@@ -306,9 +310,43 @@ class ClipPanel(
         setOnClickListener { action() }
     }
 
+    /** ảnh thu nhỏ + chữ; chạm để gửi vào ô chat */
+    private fun imageRow(uri: android.net.Uri) = LinearLayout(context).apply {
+        orientation = HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        background = roundBg(colors.key, context.dp(8f))
+        val pad = context.dp(6f).toInt()
+        setPadding(pad, pad, pad, pad)
+        val thumb = android.widget.ImageView(context).apply {
+            scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+            background = roundBg(colors.func, context.dp(6f))
+            clipToOutline = true
+        }
+        addView(thumb, LayoutParams(context.dp(52f).toInt(), context.dp(52f).toInt()))
+        addView(TextView(context).apply {
+            text = "Ảnh vừa sao chép · chạm để gửi"
+            textSize = 15f
+            setTextColor(colors.text)
+            setPadding(context.dp(12f).toInt(), 0, 0, 0)
+        }, LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        layoutParams = LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            val m = context.dp(8f).toInt()
+            setMargins(m, 0, m, pad)
+        }
+        setOnClickListener {
+            setOnClickListener(null) // chạm liền hai lần không gửi hai ảnh
+            onImage(uri)
+        }
+        val app = context.applicationContext
+        Thread {
+            val b = vn.zeeboard.sticker.StickerStore.decode(app, uri, 200)
+            if (b != null) android.os.Handler(android.os.Looper.getMainLooper()).post { thumb.setImageBitmap(b) }
+        }.start()
+    }
+
     fun refresh() {
         items = store.items()
-        empty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
+        empty.visibility = if (items.isEmpty() && image == null) View.VISIBLE else View.GONE
         (list.adapter as BaseAdapter).notifyDataSetChanged()
     }
 

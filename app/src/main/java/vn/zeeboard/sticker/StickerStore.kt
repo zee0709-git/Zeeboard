@@ -68,7 +68,17 @@ object StickerStore {
      * về tối đa [maxSide] px, lưu PNG vào thư mục tạm để khung tạo sticker mở được. null nếu không đọc được.
      */
     fun decodeToCache(ctx: Context, uri: Uri, maxSide: Int = 1600): File? = try {
-        val bmp = if (android.os.Build.VERSION.SDK_INT >= 28) {
+        val bmp = decode(ctx, uri, maxSide) ?: throw IllegalStateException("decode")
+        val dir = File(ctx.cacheDir, "paste").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
+        val out = File(dir, "p_${System.currentTimeMillis()}.png")
+        out.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        bmp.recycle()
+        out
+    } catch (e: Throwable) { null }
+
+    /** Giải mã ảnh, cạnh dài tối đa [maxSide] px. null nếu không đọc được. */
+    fun decode(ctx: Context, uri: Uri, maxSide: Int): android.graphics.Bitmap? = try {
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
             val src = android.graphics.ImageDecoder.createSource(ctx.contentResolver, uri)
             android.graphics.ImageDecoder.decodeBitmap(src) { dec, info, _ ->
                 val w = info.size.width; val h = info.size.height
@@ -76,12 +86,40 @@ object StickerStore {
                 if (s < 1f) dec.setTargetSize(maxOf(1, (w * s).toInt()), maxOf(1, (h * s).toInt()))
                 dec.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
             }
-        } else decodeOld(ctx, uri, maxSide) ?: throw IllegalStateException("decode")
-        val dir = File(ctx.cacheDir, "paste").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
-        val out = File(dir, "p_${System.currentTimeMillis()}.png")
-        out.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
-        bmp.recycle()
-        out
+        } else decodeOld(ctx, uri, maxSide)
+    } catch (e: Throwable) { null }
+
+    // ---------------- ảnh đã sao chép, chờ gửi vào ô chat ----------------
+    /** nơi để bản sao ảnh sắp gửi; app nhận đọc qua StickerProvider */
+    fun sendDir(ctx: Context): File = File(ctx.cacheDir, "send").apply { mkdirs() }
+
+    fun sendUriOf(f: File): Uri = Uri.parse("content://$AUTHORITY/c/${f.name}")
+
+    /**
+     * Chép ảnh trong clipboard ra để gửi. Giữ nguyên file nếu ô chat nhận loại đó ([accepts]),
+     * không thì (HEIC, file quá lớn, loại ô chat không nhận) đổi sang JPG / PNG. null nếu không đọc được.
+     */
+    fun prepareSend(ctx: Context, uri: Uri, accepts: (String) -> Boolean): File? = try {
+        val dir = sendDir(ctx)
+        // bản cũ giữ lại 1 ngày, phòng app nhận còn đang tải lên
+        val old = System.currentTimeMillis() - 24 * 60 * 60 * 1000L
+        dir.listFiles()?.forEach { if (it.lastModified() < old) it.delete() }
+        val raw = import(ctx, uri, dir)
+        if (raw != null && accepts(mimeOf(raw)!!)) raw
+        else {
+            raw?.delete()
+            decode(ctx, uri, 2560)?.let { bmp ->
+                val png = if (bmp.hasAlpha()) accepts("image/png") || !accepts("image/jpeg")
+                    else accepts("image/png") && !accepts("image/jpeg")
+                val out = File(dir, "p_${System.currentTimeMillis()}." + if (png) "png" else "jpg")
+                out.outputStream().use {
+                    if (png) bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+                    else bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, it)
+                }
+                bmp.recycle()
+                out
+            }
+        }
     } catch (e: Throwable) { null }
 
     /** Android 8 (chưa có ImageDecoder): giải mã bằng BitmapFactory, bỏ bớt điểm ảnh khi đọc rồi thu nhỏ cho đúng [maxSide]. */
